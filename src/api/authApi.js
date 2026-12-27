@@ -1,7 +1,19 @@
 import axios from 'axios'
 
+const backendUrl = import.meta.env.VITE_BACKEND_URL?.trim()
+
+if (!backendUrl) {
+  throw new Error('VITE_BACKEND_URL must be set in the frontend environment.')
+}
+
+const parsedBackendUrl = new URL(backendUrl)
+
+if (!['http:', 'https:'].includes(parsedBackendUrl.protocol)) {
+  throw new Error('VITE_BACKEND_URL must use HTTP or HTTPS.')
+}
+
 const client = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: backendUrl.replace(/\/+$/, ''),
   withCredentials: true,
   headers: { 'Content-Type': 'application/json' },
 })

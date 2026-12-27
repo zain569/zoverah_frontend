@@ -9,14 +9,15 @@ npm install
 npm run dev
 ```
 
-The Vite development server proxies `/api/*` to `http://localhost:3000/*`, so run the
-NestJS backend on port `3000`. To use another local backend, set
-`VITE_API_PROXY_TARGET` to its origin before starting Vite.
+All requests use the single `VITE_BACKEND_URL` value in the frontend `.env` file.
+Change that value to point the entire frontend at another backend, then restart
+the dev server or rebuild the frontend so Vite reloads the environment.
 
-For a deployed frontend, set `VITE_API_URL` to the backend origin when building,
-and configure the backend's `FRONTEND_URL` to the deployed frontend origin so
-credentialed requests and cookies are allowed. The client uses HTTP-only
-cookie-based authentication and never stores JWTs in browser storage.
+For a deployed frontend, set `VITE_BACKEND_URL` in the deployment's build
+environment and configure the NestJS backend's `FRONTEND_URL` to the deployed
+frontend origin. The backend must allow credentialed CORS requests from that
+origin; the client uses HTTP-only cookie-based authentication and never stores
+JWTs in browser storage.
 
 ## Authentication routes
 
