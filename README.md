@@ -9,15 +9,17 @@ npm install
 npm run dev
 ```
 
-All requests use the single `VITE_BACKEND_URL` value in the frontend `.env` file.
-Change that value to point the entire frontend at another backend, then restart
-the dev server or rebuild the frontend so Vite reloads the environment.
+Copy `.env.example` to `.env` and set `VITE_BACKEND_URL` to the backend origin.
+All requests use this single value. Change it to point the entire frontend at
+another backend, then restart the dev server or rebuild the frontend.
 
-For a deployed frontend, set `VITE_BACKEND_URL` in the deployment's build
-environment and configure the NestJS backend's `FRONTEND_URL` to the deployed
-frontend origin. The backend must allow credentialed CORS requests from that
-origin; the client uses HTTP-only cookie-based authentication and never stores
-JWTs in browser storage.
+Do not commit `.env`; it is ignored by Git. For Netlify, set `VITE_BACKEND_URL`
+in the site's build environment as a **plain, non-secret value**. A Vite
+`VITE_` variable is included in client-side JavaScript, so it must never contain
+credentials or other secrets. Configure the NestJS backend's `FRONTEND_URL` to
+the deployed frontend origin and allow credentialed CORS requests from it. The
+client uses HTTP-only cookie-based authentication and never stores JWTs in
+browser storage.
 
 ## Authentication routes
 
