@@ -39,4 +39,8 @@ Authentication screens live in `src/components/pages`, shared UI in
 `src/components`, corresponding styles in `src/styles`, and requests in
 `src/api/authApi.js`. Password-reset authorization is passed through React Router
 location state instead of URL query parameters or local storage.
+
+Netlify serves direct visits to React Router paths through `public/_redirects`,
+so routes such as `/verify-email?token=...` load the app instead of returning a
+hosting-level 404.
 # zoverah_frontend
