@@ -56,7 +56,7 @@ button:disabled{cursor:not-allowed}
 .payment-option input{margin-top:4px;accent-color:var(--brown)}
 .payment-option span{display:grid;gap:5px}
 .payment-option small{color:#777;line-height:1.5}
-.payment-notice{grid-column:1/-1;padding:14px 16px;background:var(--cream);line-height:1.6}
+.payment-notice{grid-column:1/-1;padding:14px 16px;background:var(--cream);line-height:1.6}.payment-cancellation{max-width:1120px;margin:0 auto 28px;padding:22px 28px;border:1px solid #d9c39f;background:var(--cream);color:var(--brown);line-height:1.65}.payment-cancellation h2{margin:5px 0 8px;font-family:Georgia,serif;font-weight:400;font-size:1.8rem}.payment-cancellation p{margin:6px 0}.payment-cancellation .eyebrow{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
 .payment-result .outline-button{margin-top:10px}
 @media(max-width:900px){.checkout-layout{grid-template-columns:1fr}.checkout-layout .order-summary{margin:0 5vw 40px}}
 
